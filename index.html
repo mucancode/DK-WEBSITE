@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamKali — Actualise Africa</title>
+<meta name="description" content="DreamKali deploys capital, people, media, and code to actualise the ideas of Africa. Home of Kiama Intelligence.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#A8862A;--gold-light:#C9A84C;--bone:#1A1610;--bone-dim:rgba(26,22,16,0.65);
+  --bg:#FFFFFF;--surface:#F7F5F0;--card:#FFFFFF;--earth:#2C1810;
+  --rust:#8B3A1A;--forest:#1A3D2B;--forest-light:#2A5E42;--stone:#7A7368;
+  --font-hero:'Bebas Neue',sans-serif;--font-serif:'Playfair Display',Georgia,serif;
+  --font-mono:'Space Mono',monospace;
+  --fs-mega:clamp(4rem,14vw,12rem);--fs-hero:clamp(3rem,8vw,7rem);
+  --fs-h1:clamp(2.2rem,5vw,4rem);--fs-h2:clamp(1.6rem,3vw,2.6rem);
+  --fs-h3:clamp(1.1rem,1.6vw,1.35rem);--fs-body:clamp(0.88rem,1vw,1rem);
+  --fs-small:clamp(0.75rem,0.85vw,0.85rem);--fs-label:0.68rem;
+  --space-xs:.5rem;--space-sm:1rem;--space-md:2rem;--space-lg:4rem;--space-xl:7rem;--space-xxl:12rem;
+  --radius:2px;--radius-lg:6px;
+  --border:1px solid rgba(168,134,42,0.18);--border-subtle:1px solid rgba(26,22,16,0.08);
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-mono);font-size:var(--fs-body);line-height:1.7;color:var(--bone);background:var(--bg);overflow-x:hidden;cursor:none}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;cursor:none}
+button{cursor:none}
+::selection{background:var(--gold);color:white}
+
+/* Cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--earth);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.5;transition:width .3s,height .3s,opacity .3s}
+@media(max-width:768px){body,a,button{cursor:auto}.cursor,.cursor-ring{display:none}}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.018;pointer-events:none;z-index:10000;background-size:256px}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:9000;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,4vw,3rem);background:rgba(255,255,255,0.8);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-bottom:var(--border);transition:background .4s ease}
+.nav.scrolled{background:rgba(255,255,255,0.95)}
+.nav__logo{display:flex;align-items:center;gap:.5rem;font-family:var(--font-hero);font-size:1.6rem;letter-spacing:0.15em;color:var(--earth)}
+.nav__logo-img{height:32px;width:auto}
+.nav__logo span{color:var(--gold)}
+.nav__links{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.2rem)}
+.nav__link{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);transition:color .25s;position:relative;padding-bottom:2px}
+.nav__link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s var(--ease)}
+.nav__link:hover,.nav__link.active{color:var(--earth)}
+.nav__link:hover::after,.nav__link.active::after{width:100%}
+.nav__burger{display:none;background:none;border:none;padding:6px;flex-direction:column;gap:5px}
+.nav__burger span{display:block;width:24px;height:1.5px;background:var(--earth);transition:.25s ease;transform-origin:center}
+.nav__burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav__burger.open span:nth-child(2){opacity:0}
+.nav__burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:768px){
+  .nav__burger{display:flex}
+  .nav__links{position:fixed;top:72px;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(24px);flex-direction:column;padding:var(--space-lg) var(--space-md);gap:var(--space-md);transform:translateY(-120%);opacity:0;transition:.5s var(--ease);border-bottom:var(--border)}
+  .nav__links.open{transform:translateY(0);opacity:1}
+  .nav__link{font-size:.85rem}
+}
+
+/* Hero with background image */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:var(--space-xxl) 0 var(--space-xl);
+}
+.hero__bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=1920&q=80') center/cover no-repeat;
+}
+.hero__bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.75) 50%,rgba(247,245,240,0.85) 100%);
+}
+.hero__content{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,4vw,3rem)}
+
+.display{font-family:var(--font-hero);font-size:var(--fs-mega);letter-spacing:.08em;line-height:.92;color:var(--bone);text-transform:uppercase}
+.display span{color:var(--gold)}
+
+.label{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:var(--space-sm)}
+.lead{font-family:var(--font-serif);font-size:clamp(1.05rem,1.3vw,1.2rem);font-weight:400;line-height:1.75;color:var(--bone-dim);max-width:560px}
+.epigraph{font-family:var(--font-serif);font-size:clamp(1rem,1.3vw,1.15rem);font-style:italic;color:var(--bone-dim);border-left:2px solid var(--gold);padding-left:var(--space-sm);margin:var(--space-md) 0;max-width:480px;line-height:1.75}
+.epigraph cite{display:block;font-style:normal;font-family:var(--font-mono);font-size:var(--fs-label);color:var(--gold);margin-top:.5em;font-weight:700;letter-spacing:.1em}
+
+/* Hero entrance */
+.h-enter{opacity:0;transform:translateY(50px);animation:hIn 1.1s var(--ease) forwards}
+@keyframes hIn{to{opacity:1;transform:translateY(0)}}
+.h-d1{animation-delay:.15s}.h-d2{animation-delay:.3s}.h-d3{animation-delay:.45s}
+
+/* Marquee */
+.marquee{overflow:hidden;white-space:nowrap;border-top:var(--border);border-bottom:var(--border);padding:var(--space-sm) 0}
+.marquee__track{display:inline-flex;gap:var(--space-lg);animation:mscroll 30s linear infinite}
+.marquee__item{font-family:var(--font-hero);font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);flex-shrink:0}
+.marquee__item span{color:var(--gold)}
+@keyframes mscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ============================================================
+   INTERACTIVE PILLARS
+   ============================================================ */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);min-height:70vh}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.pillars{grid-template-columns:1fr;min-height:auto}}
+
+.pillar{
+  position:relative;padding:var(--space-lg) var(--space-md) var(--space-md);
+  border-right:var(--border-subtle);display:flex;flex-direction:column;
+  justify-content:flex-start;overflow:hidden;text-decoration:none;color:var(--bone);
+  min-height:400px;transition:all .5s var(--ease);background:var(--bg);
+}
+.pillar:last-child{border-right:none}
+
+/* Hover: column expands, bg tints */
+.pillar:hover{background:var(--surface);flex-grow:1.5}
+.pillar:hover ~ .pillar{flex-grow:0.83}
+
+/* Big background number */
+.pillar__num{
+  font-family:var(--font-hero);font-size:clamp(6rem,12vw,10rem);
+  color:rgba(168,134,42,0.06);line-height:.8;letter-spacing:.05em;
+  position:absolute;bottom:var(--space-md);right:var(--space-sm);
+  transition:color .4s ease;
+}
+.pillar:hover .pillar__num{color:rgba(168,134,42,0.14)}
+
+.pillar__label{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pillar__title{font-family:var(--font-hero);font-size:clamp(2.2rem,4vw,3.5rem);letter-spacing:.06em;text-transform:uppercase;color:var(--earth);line-height:.95;margin-top:var(--space-xs)}
+
+.pillar__desc{font-size:var(--fs-small);color:var(--stone);line-height:1.7;margin-top:var(--space-sm);max-width:280px}
+
+/* Tags — the leverage components */
+.pillar__tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:var(--space-sm);opacity:0;transform:translateY(10px);transition:opacity .4s ease .1s,transform .4s ease .1s}
+.pillar:hover .pillar__tags{opacity:1;transform:translateY(0)}
+
+.pillar__tag{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35em .7em;border:1px solid rgba(168,134,42,0.25);border-radius:2px;color:var(--gold);background:rgba(168,134,42,0.04);
+}
+
+.pillar__arrow{
+  font-family:var(--font-mono);font-size:var(--fs-label);font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+  margin-top:auto;padding-top:var(--space-lg);transition:padding-left .3s ease;opacity:.5;
+}
+.pillar:hover .pillar__arrow{padding-left:var(--space-xs);opacity:1}
+
+/* Pillar accent bar on hover */
+.pillar::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;transition:height .5s var(--ease);background:var(--gold)}
+.pillar:hover::before{height:100%}
+.pillar--rust::before{background:var(--rust)}
+.pillar--forest::before{background:var(--forest)}
+.pillar--media::before{background:var(--earth)}
+
+/* Manifesto */
+.section{padding:var(--space-xl) 0;position:relative;overflow:hidden}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,4vw,3rem)}
+.manifesto-line{font-family:var(--font-hero);font-size:clamp(2rem,5vw,4rem);letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:var(--stone);transition:color .3s ease,padding-left .3s ease;padding:var(--space-xs) 0;border-bottom:1px solid rgba(168,134,42,0.1)}
+.manifesto-line:hover{color:var(--gold);padding-left:var(--space-sm)}
+.manifesto-line:first-child{border-top:1px solid rgba(168,134,42,0.1)}
+
+/* Rule */
+.rule{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(168,134,42,0.2),transparent);margin:var(--space-lg) auto;max-width:1200px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* Footer */
+.footer{padding:var(--space-lg) 0 var(--space-md);border-top:var(--border);margin-top:var(--space-xl)}
+.footer__inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm)}
+.footer__text{font-size:var(--fs-small);color:var(--stone)}
+.footer__links{display:flex;gap:var(--space-md)}
+.footer__link{font-size:var(--fs-small);color:var(--stone);transition:color .25s}
+.footer__link:hover{color:var(--gold)}
+
+.mt-md{margin-top:var(--space-md)}.gold{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<header class="nav">
+  <a href="index.html" class="nav__logo"><img src="assets/dk-logo.jpg" alt="DK" class="nav__logo-img">DREAM<span>KALI</span></a>
+  <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav__links">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="consultancy.html" class="nav__link">Consultancy</a>
+    <a href="kiama.html" class="nav__link">Kiama Intelligence</a>
+    <a href="media.html" class="nav__link">Media</a>
+    <a href="about.html" class="nav__link">About</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__content">
+    <span class="label h-enter" style="letter-spacing:.3em">London · Nairobi</span>
+    <h1 class="display h-enter h-d1">DREAM<span>KALI</span></h1>
+    <p class="lead h-enter h-d2" style="margin-top:var(--space-md);max-width:520px;">
+      Mission-first, profit-enabled development. We leverage
+      <strong style="color:var(--earth)">people, capital, media &amp; code</strong>
+      to actualise the ideas of Africa.
+    </p>
+    <blockquote class="epigraph h-enter h-d3">
+      "What I dream of is an art of balance, of purity and serenity…
+      something like a good armchair."
+      <cite>— Adapted from Andrée Blouin, My Country, Africa</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee__track">
+    <span class="marquee__item"><span>People</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Capital</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Media</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Code</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item">London — East Africa</span><span class="marquee__item">·</span>
+    <span class="marquee__item">Move With Precision</span><span class="marquee__item">·</span>
+    <span class="marquee__item">Kiama Intelligence</span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>People</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Capital</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Media</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item"><span>Code</span></span><span class="marquee__item">·</span>
+    <span class="marquee__item">London — East Africa</span><span class="marquee__item">·</span>
+    <span class="marquee__item">Move With Precision</span><span class="marquee__item">·</span>
+    <span class="marquee__item">Kiama Intelligence</span><span class="marquee__item">·</span>
+  </div>
+</div>
+
+<!-- FOUR INTERACTIVE PILLARS -->
+<div class="pillars">
+  <a href="about.html" class="pillar">
+    <div class="pillar__num">01</div>
+    <div>
+      <span class="pillar__label">Leverage</span>
+      <h2 class="pillar__title">People</h2>
+      <p class="pillar__desc">Operators, founders, policymakers across Africa and the diaspora.</p>
+      <div class="pillar__tags">
+        <span class="pillar__tag">Advisory Board</span>
+        <span class="pillar__tag">Network</span>
+        <span class="pillar__tag">Diaspora</span>
+        <span class="pillar__tag">DreamKali Friends</span>
+      </div>
+    </div>
+    <span class="pillar__arrow">About →</span>
+  </a>
+  <a href="consultancy.html" class="pillar pillar--rust">
+    <div class="pillar__num">02</div>
+    <div>
+      <span class="pillar__label">Leverage</span>
+      <h2 class="pillar__title">Capital</h2>
+      <p class="pillar__desc">Moving funds London ↔ East Africa with discipline and ground-truth context.</p>
+      <div class="pillar__tags">
+        <span class="pillar__tag">Due Diligence</span>
+        <span class="pillar__tag">Market Entry</span>
+        <span class="pillar__tag">Deal Structuring</span>
+        <span class="pillar__tag">Advisory Mandates</span>
+      </div>
+    </div>
+    <span class="pillar__arrow">Consultancy →</span>
+  </a>
+  <a href="media.html" class="pillar pillar--media">
+    <div class="pillar__num">03</div>
+    <div>
+      <span class="pillar__label">Leverage</span>
+      <h2 class="pillar__title">Media</h2>
+      <p class="pillar__desc">Permissionless leverage. Authority that compounds without permission.</p>
+      <div class="pillar__tags">
+        <span class="pillar__tag">Podcast</span>
+        <span class="pillar__tag">Essays</span>
+        <span class="pillar__tag">Tutorials</span>
+        <span class="pillar__tag">Streams</span>
+        <span class="pillar__tag">Events</span>
+      </div>
+    </div>
+    <span class="pillar__arrow">Media →</span>
+  </a>
+  <a href="kiama.html" class="pillar pillar--forest">
+    <div class="pillar__num">04</div>
+    <div>
+      <span class="pillar__label">Leverage</span>
+      <h2 class="pillar__title">Code</h2>
+      <p class="pillar__desc">Kiama Intelligence. Products that scale while you sleep.</p>
+      <div class="pillar__tags">
+        <span class="pillar__tag">Voice AI</span>
+        <span class="pillar__tag">Lugha Speak</span>
+        <span class="pillar__tag">Automation</span>
+        <span class="pillar__tag">Web Platforms</span>
+      </div>
+    </div>
+    <span class="pillar__arrow">Kiama Intelligence →</span>
+  </a>
+</div>
+
+<hr class="rule">
+
+<!-- MANIFESTO -->
+<section class="section">
+  <div class="wrap">
+    <span class="label reveal">Manifesto</span>
+    <div class="reveal mt-md" style="display:flex;flex-direction:column">
+      <div class="manifesto-line">We move with precision.</div>
+      <div class="manifesto-line">We build what lasts.</div>
+      <div class="manifesto-line">We actualise the ideas of Africa.</div>
+      <div class="manifesto-line">We leverage people, capital, media &amp; code.</div>
+      <div class="manifesto-line">We don't over-claim. We show the work.</div>
+      <div class="manifesto-line">We compound over decades.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__inner">
+      <p class="footer__text">© 2025 DreamKali Ltd. London.</p>
+      <div class="footer__links">
+        <a href="about.html" class="footer__link">About</a>
+        <a href="media.html" class="footer__link">Media</a>
+        <a href="mailto:nyamu@dreamkali.com" class="footer__link">nyamu@dreamkali.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.addEventListener('DOMContentLoaded',init);
+  function init(){setupCursor();setupNav();setupScrollState();setupReveal();setActiveLink();setupMarqueePause()}
+  function setupCursor(){
+    const c=document.getElementById('cursor'),r=document.getElementById('cursorRing');
+    if(!c||!r||matchMedia('(max-width:768px)').matches)return;
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px'});
+    (function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();
+    document.querySelectorAll('a,button,.pillar,.manifesto-line').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{c.style.width='6px';c.style.height='6px';r.style.width='60px';r.style.height='60px';r.style.opacity='.6'});
+      el.addEventListener('mouseleave',()=>{c.style.width='10px';c.style.height='10px';r.style.width='40px';r.style.height='40px';r.style.opacity='.4'});
+    });
+  }
+  function setupNav(){
+    const b=document.querySelector('.nav__burger'),l=document.querySelector('.nav__links');
+    if(!b||!l)return;
+    b.addEventListener('click',()=>{b.classList.toggle('open');l.classList.toggle('open')});
+    l.querySelectorAll('.nav__link').forEach(a=>a.addEventListener('click',()=>{l.classList.remove('open');b.classList.remove('open')}));
+    document.addEventListener('click',e=>{if(!e.target.closest('.nav')&&l.classList.contains('open')){l.classList.remove('open');b.classList.remove('open')}});
+  }
+  function setupScrollState(){const n=document.querySelector('.nav');if(!n)return;const c=()=>n.classList.toggle('scrolled',window.scrollY>50);window.addEventListener('scroll',c,{passive:true});c()}
+  function setupReveal(){
+    const els=document.querySelectorAll('.reveal');if(!els.length)return;
+    if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vis'));return}
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(el=>obs.observe(el));
+  }
+  function setActiveLink(){const p=window.location.pathname;document.querySelectorAll('.nav__link').forEach(l=>{const f=l.getAttribute('href').split('/').pop(),pp=p.split('/').pop()||'index.html';if(f===pp)l.classList.add('active')})}
+  function setupMarqueePause(){document.querySelectorAll('.marquee').forEach(m=>{m.addEventListener('mouseenter',()=>{m.querySelector('.marquee__track').style.animationPlayState='paused'});m.addEventListener('mouseleave',()=>{m.querySelector('.marquee__track').style.animationPlayState='running'})})}
+})();
+</script>
+</body>
+</html>
